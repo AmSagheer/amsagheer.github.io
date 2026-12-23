@@ -68,13 +68,13 @@ const person = {
   </section>
 </Base>
 <style>
-  .hero { background: var(--primer); padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.25rem, 5vw, 3.5rem); }
+  .hero { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.25rem, 5vw, 3.5rem); }
   .grid { display: grid; gap: 2.5rem 4rem; }
   .hero p { font-size: 1.3rem; line-height: 1.5; margin: 1.4rem 0 0; max-width: 34ch; }
   .actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; font-size: 1.125rem !important; }
-  .actions a:not(.button) { color: var(--ink); }
+  .actions a:not(.button) { color: inherit; }
   .photo { width: 11rem; height: auto; border-radius: 3px; }
   .first { margin-top: .8rem; }
   .more { margin-top: 1.75rem; }
-  @media (min-width: 60rem) { .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } h1 { font-size: 4.1rem; } }
+  @media (min-width: 60rem) { .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } h1 { font-size: 4.1rem; } }
 </style>

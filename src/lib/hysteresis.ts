@@ -32,7 +32,7 @@ export const PROTOCOL = [1, -1, 2, -2, 3.5, -3.5, 5, -5, 6.5, -6.5, 0];
 
 export const W = 640;
 export const H = 440;
-export const toX = (x: number) => W / 2 + (x / (LIMIT + 1.2)) * (W / 2);
+export const toX = (x: number) => W / 2 + (x / (LIMIT + 2.2)) * (W / 2);
 export const toY = (f: number) => H / 2 - (f / 1.45) * (H / 2);
 export const toPath = (pts: [number, number][]) =>
   'M' + pts.map(([x, f]) => `${toX(x).toFixed(1)} ${toY(f).toFixed(1)}`).join('L');
