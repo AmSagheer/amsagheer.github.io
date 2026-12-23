@@ -4,7 +4,7 @@ import { site } from '../site';
 interface Props { title?: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
 const full = title ? `${title} | ${site.name}` : `${site.name}, structural engineer and instructor`;
-const nav = [['Research', '/research/'], ['Projects', '/projects/'], ['Blog', '/blog/'], ['CV', '/cv/']];
+const nav = [['Research', '/research/'], ['Achievements', '/achievements/'], ['Blog', '/blog/'], ['CV', '/cv/']];
 const here = Astro.url.pathname;
 const url = new URL(here, Astro.site);
 ---

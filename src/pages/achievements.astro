@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+type Item = { title: string; when: string; text: string; link?: [string, string] };
+const achievements: Item[] = [
+  { title: 'Predicting brace behaviour with deep learning', when: 'Published 2024', text: 'LSTM and ResNet models that predict the force and displacement of replaceable-fuse braces, checked against laboratory tests and finite element models.', link: ['Read the paper', 'https://doi.org/10.1016/j.istruc.2024.106484'] },
+  { title: 'Data Analytics and Visualization Nanodegree', when: '2023', text: 'A project-based Udacity programme, completed on an AGF scholarship.' },
+  { title: 'Data Analytics Virtual Experience', when: 'June 2022', text: 'Completed with Accenture North America.' },
+  { title: 'School timetable optimisation', when: 'Ministry of Education', text: 'Automating school workflows and optimising the timetable with Python and Excel.' },
+  { title: 'Graduate Student Association', when: '2016', text: 'Co-founder and first treasurer of the association at the American University of Sharjah.' },
+  { title: 'Mentoring senior-year students', when: '2015 to 2016', text: 'Guided and assisted final-year students with their projects while I was a graduate student.' },
+  { title: 'Beams from recycled concrete', when: '2014 to 2016', text: 'Laboratory testing of reinforced concrete beams made with recycled aggregate from the UAE, funded by Beeah Group.', link: ['Read the paper', 'https://doi.org/10.3390/buildings13102597'] },
+  { title: 'Earthquake analysis of a 10-storey building', when: 'Seismic analysis', text: 'Incremental dynamic analysis under 40 recorded earthquakes, with a software interface I programmed to drive the IDARC 2D package.' },
+  { title: 'Housing and infrastructure in the UAE', when: '2011 to 2016', text: 'Supervised 123 villas in Ajman and 112 in Fujairah, and the Vehicle Inspection Center in Ghayathi. Designed and supervised infrastructure for a residential compound in Al Falah, Abu Dhabi.' },
+];
+const training: [string, string, string][] = [
+  ['2023', 'Foundations of Business Intelligence', 'Google'],
+  ['2022', 'Convolutional Neural Networks in TensorFlow', 'DeepLearning.AI'],
+  ['2022', 'Introduction to TensorFlow for Artificial Intelligence, Machine Learning, and Deep Learning', 'DeepLearning.AI'],
+  ['2021', 'Machine Learning Models in Science', 'Coursera'],
+  ['2021', 'Python for Data Science, AI and Development', 'Coursera'],
+  ['2020', 'Data Science and Analytics Introduction', 'IBM'],
+  ['2020', 'Identify Potential Repeat Customers for Your Business', 'IBM'],
+  ['2020', 'Predict Employee Turnover using IBM Watson Studio', 'IBM'],
+  ['2014', 'Basic firefighting and first aid', 'Gulf Technical and Safety Training Centre'],
+  ['2013', 'Developing Innovative Ideas for New Companies', 'University of Maryland'],
+  ['2013', 'Introduction to Finance', 'University of Michigan'],
+  ['2012', 'EcoConstruct Summit and Infrastructure Arabia Summit', 'Abu Dhabi'],
+];
+---
+<Base title="Achievements and Professional Development" description="Achievements, courses and training of Abdullah M. Sagheer in structural engineering, teaching and data analysis.">
+  <div class="head"><div class="wrap">
+    <h1>Proud-of Achievements and Professional Development</h1>
+    <p>Work I am proud of from the laboratory, the classroom and the building site, and the <a href="#development">training</a> behind it.</p>
+  </div></div>
+
+  <section class="section" id="achievements"><div class="wrap">
+    <h2>Proud-of Achievements</h2>
+    <ul class="list">
+      {achievements.map((a) => (
+        <li class="split">
+          <p class="quiet when">{a.when}</p>
+          <div><h3>{a.title}</h3><p>{a.text}</p>{a.link && <p><a href={a.link[1]}>{a.link[0]}</a></p>}</div>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+
+  <section class="section" id="development"><div class="wrap">
+    <h2>Professional Development</h2>
+    <ul class="list courses">
+      {training.map(([year, title, by]) => (
+        <li class="split"><p class="quiet when">{year}</p><div><h3>{title}</h3><p>{by}</p></div></li>
+      ))}
+    </ul>
+    <p class="more"><a href={`${site.linkedin}/details/certifications/`}>See all certificates on LinkedIn</a></p>
+  </div></section>
+</Base>
+<style>
+  h1 { max-width: 20ch; }
+  h2 { margin-bottom: 1.75rem; }
+  .split { row-gap: .2rem; }
+  .when { margin: 0; }
+  .courses { gap: 1.1rem; }
+  .courses p { margin-top: 0; }
+  .more { margin: 2rem 0 0; }
+</style>
