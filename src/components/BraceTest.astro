@@ -1,0 +1,118 @@
+---
+import { Brace, PROTOCOL, LIMIT, W, H, toPath, toY, toX } from '../lib/hysteresis';
+const brace = new Brace();
+const pts: [number, number][] = [[0, 0]];
+for (const t of PROTOCOL) pts.push(...brace.moveTo(t));
+const d = toPath(pts);
+---
+<figure class="test">
+  <svg class="plot" viewBox={`0 0 ${W} ${H}`} role="img" aria-label="Force plotted against displacement for a steel brace pushed and pulled in growing cycles. The curve forms wide, stable loops.">
+    <line x1="0" x2={W} y1={H / 2} y2={H / 2} class="axis" />
+    <line x1={W / 2} x2={W / 2} y1="0" y2={H} class="axis" />
+    <text x={W - 2} y={H / 2 + 24} text-anchor="end">Displacement</text>
+    <text x={W / 2 + 10} y="16">Force</text>
+    <path id="loop" d={d} />
+    <circle id="dot" r="7" cx={toX(brace.x)} cy={toY(brace.force)} />
+  </svg>
+  <svg class="brace" viewBox="0 0 640 64" aria-hidden="true">
+    <path d="M14 6V58" class="wall" />
+    <rect x="14" y="26" width="120" height="12" class="core" />
+    <rect id="core" x="120" y="26" width="440" height="12" class="core" />
+    <rect x="100" y="12" width="400" height="40" class="sleeve" />
+    <rect id="head" x="560" y="12" width="14" height="40" class="core" />
+  </svg>
+  <div class="controls" hidden>
+    <label for="disp">Push or pull the brace</label>
+    <input id="disp" type="range" min={-LIMIT} max={LIMIT} step="0.05" value="0" />
+    <div class="buttons">
+      <button type="button" id="run">Run the test</button>
+      <button type="button" id="clear">Clear</button>
+    </div>
+  </div>
+  <figcaption>
+    The area inside each loop is energy the brace absorbs instead of the building. Simplified Bouc–Wen model for illustration, not data from my tests.
+  </figcaption>
+</figure>
+
+<script>
+  import { Brace, PROTOCOL, toPath, toX, toY } from '../lib/hysteresis';
+  const $ = <T extends Element>(id: string) => document.getElementById(id) as unknown as T;
+  const loop = $<SVGPathElement>('loop'), dot = $<SVGCircleElement>('dot');
+  const core = $<SVGRectElement>('core'), head = $<SVGRectElement>('head');
+  const input = $<HTMLInputElement>('disp');
+  document.querySelector<HTMLElement>('.controls')!.hidden = false;
+
+  let brace = new Brace();
+  let pts: [number, number][] = [[0, 0]];
+  let pristine = true; // the server-drawn loops stay until the visitor acts
+  let frame = 0;
+
+  function draw() {
+    loop.setAttribute('d', toPath(pts));
+    dot.setAttribute('cx', String(toX(brace.x)));
+    dot.setAttribute('cy', String(toY(brace.force)));
+    const shift = brace.x * 7;
+    core.setAttribute('width', String(440 + shift));
+    head.setAttribute('x', String(560 + shift));
+    input.setAttribute('aria-valuetext', `${brace.x.toFixed(1)} times yield displacement`);
+  }
+  function reset() {
+    cancelAnimationFrame(frame);
+    brace = new Brace();
+    pts = [[0, 0]];
+    pristine = false;
+  }
+  input.addEventListener('input', () => {
+    if (pristine) reset();
+    cancelAnimationFrame(frame);
+    pts.push(...brace.moveTo(Number(input.value)));
+    if (pts.length > 12000) pts = pts.slice(-9000);
+    draw();
+  });
+  $('clear').addEventListener('click', () => { reset(); input.value = '0'; draw(); });
+  $('run').addEventListener('click', () => {
+    reset();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const t of PROTOCOL) pts.push(...brace.moveTo(t));
+      input.value = '0';
+      return draw();
+    }
+    let i = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      let budget = Math.min(now - last, 50) * 0.014;
+      last = now;
+      while (budget > 0 && i < PROTOCOL.length) {
+        const gap = PROTOCOL[i] - brace.x;
+        const move = Math.min(Math.abs(gap), budget);
+        pts.push(...brace.moveTo(brace.x + Math.sign(gap) * move));
+        budget -= move;
+        if (Math.abs(PROTOCOL[i] - brace.x) < 1e-6) i++;
+      }
+      input.value = String(brace.x);
+      draw();
+      if (i < PROTOCOL.length) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  });
+</script>
+
+<style>
+  .test { margin: 0; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .axis { stroke: var(--ink); stroke-opacity: .35; }
+  text { font-size: 15px; fill: var(--ink); }
+  @media (max-width: 40rem) { text { font-size: 17px; } #loop { stroke-width: 3.5 !important; } #dot { r: 10px; } }
+  #loop { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+  #dot { fill: var(--steel); }
+  .brace { margin-top: 1rem; }
+  .wall { stroke: var(--ink); stroke-width: 6; }
+  .core { fill: var(--steel); }
+  .sleeve { fill: var(--primer-deep); stroke: var(--ink); stroke-width: 2; }
+  .controls { margin-top: .75rem; }
+  .controls[hidden] { display: none; }
+  label { font-weight: 650; }
+  input { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: var(--ink); cursor: ew-resize; }
+  .buttons { display: flex; gap: .6rem; }
+  figcaption { margin-top: 1rem; font-size: .95rem; line-height: 1.45; max-width: 58ch; }
+</style>

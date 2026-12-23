@@ -1,0 +1,80 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import BraceTest from '../components/BraceTest.astro';
+import Pub from '../components/Pub.astro';
+import { publications } from '../data/publications';
+import { getPosts, formatDate } from '../lib/posts';
+import { site } from '../site';
+import photo from '../data/abdullah-sagheer.jpg';
+const posts = (await getPosts()).slice(0, 3);
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: Astro.site?.href,
+  jobTitle: 'Creative Design and Innovation Instructor', alumniOf: 'American University of Sharjah',
+  sameAs: [site.linkedin, site.scholar],
+};
+---
+<Base>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <h1>Abdullah M. Sagheer</h1>
+        <p>I am a structural engineer and instructor in Abu Dhabi. I study steel braces that absorb earthquake energy, and I train neural networks to predict how they behave.</p>
+        <p class="actions"><a class="button" href="/cv/">Read my CV</a> <a href="/research/">See my publications</a></p>
+      </div>
+      <BraceTest />
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="wrap split">
+      <Image src={photo} alt="Abdullah M. Sagheer" width={258} height={234} class="photo" loading="eager" />
+      <div>
+        <h2>About</h2>
+        <p class="first">I have taught creative design and innovation for the UAE Ministry of Education since 2016: AI and machine learning, robotics, electronics, programming, and 3D modelling and printing.</p>
+        <p>Before that I spent five years as a project engineer on housing and infrastructure in the Emirates, and completed an MSc in civil engineering at the American University of Sharjah, where I tested concrete beams made with recycled aggregate.</p>
+        <p>I am now extending my work on braces with physics-informed neural networks, so that the models respect the mechanics as well as the data.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Recent papers</h2>
+      <div>
+        <ul class="list">{publications.slice(0, 3).map((pub) => <Pub pub={pub} />)}</ul>
+        <p class="more"><a href="/research/">All {publications.length} publications</a></p>
+      </div>
+    </div>
+  </section>
+
+  {posts.length > 0 && (
+    <section class="section">
+      <div class="wrap split">
+        <h2>From the blog</h2>
+        <ul class="list">
+          {posts.map((p) => <li><h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.summary}</p><p class="quiet">{formatDate(p.data.date)}</p></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="wrap split">
+      <h2>Contact</h2>
+      <p>For research, teaching or collaboration, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { background: var(--primer); padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.25rem, 5vw, 3.5rem); }
+  .grid { display: grid; gap: 2.5rem 4rem; }
+  .hero p { font-size: 1.3rem; line-height: 1.5; margin: 1.4rem 0 0; max-width: 34ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; font-size: 1.125rem !important; }
+  .actions a:not(.button) { color: var(--ink); }
+  .photo { width: 11rem; height: auto; border-radius: 3px; }
+  .first { margin-top: .8rem; }
+  .more { margin-top: 1.75rem; }
+  @media (min-width: 60rem) { .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } h1 { font-size: 4.1rem; } }
+</style>

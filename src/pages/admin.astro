@@ -1,0 +1,177 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Private files" noindex>
+  <div class="head"><div class="wrap"><h1>Private files</h1></div></div>
+  <div class="section"><div class="wrap">
+    <noscript><p>This page needs JavaScript.</p></noscript>
+    <p id="msg" role="status" aria-live="polite"></p>
+
+    <section id="setup" hidden><p>Storage is not connected yet. Follow “Private files” in the README, then publish the site again.</p></section>
+
+    <form id="login" hidden>
+      <label>Email <input name="email" type="email" autocomplete="username" required /></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required /></label>
+      <button>Log in</button>
+    </form>
+
+    <form id="code" hidden>
+      <div id="enroll" hidden>
+        <p>Scan this with an authenticator app to turn on two-step login.</p>
+        <img id="qr" alt="QR code for your authenticator app" width="200" height="200" />
+        <p>Can’t scan it? Enter this key: <code id="secret"></code></p>
+      </div>
+      <label>Six-digit code <input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required /></label>
+      <button>Confirm code</button>
+    </form>
+
+    <section id="files" hidden>
+      <div class="bar">
+        <label class="button">Upload files<input id="upload" type="file" multiple /></label>
+        <button class="plain" id="logout" type="button">Log out</button>
+      </div>
+      <p id="empty" hidden>No files yet.</p>
+      <ul id="list"></ul>
+    </section>
+  </div></div>
+</Base>
+
+<script>
+  import { createClient } from '@supabase/supabase-js';
+  import { supabase as config } from '../site';
+  import { toKey, fromKey } from '../lib/filename';
+
+  const BUCKET = 'private-files';
+  const el = (id: string) => document.getElementById(id)!;
+  const views = ['setup', 'login', 'code', 'files'];
+  const show = (id: string) => views.forEach((v) => (el(v).hidden = v !== id));
+  const say = (text = '') => (el('msg').textContent = text);
+
+  if (!config.url || !config.publishableKey) show('setup');
+  else start();
+
+  function start() {
+    const db = createClient(config.url, config.publishableKey);
+    const bucket = db.storage.from(BUCKET);
+    let factorId = '';
+
+    async function route() {
+      const { data: { session } } = await db.auth.getSession();
+      if (!session) return show('login');
+      const { data: level, error } = await db.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (error) return say(error.message);
+      if (level.currentLevel === 'aal2') { show('files'); return refresh(); }
+
+      const { data: factors, error: listError } = await db.auth.mfa.listFactors();
+      if (listError) return say(listError.message);
+      const verified = factors.totp[0];
+      el('enroll').hidden = !!verified;
+      if (verified) factorId = verified.id;
+      else {
+        // Clear half-finished attempts, which would otherwise block a new one.
+        for (const f of factors.all) if (f.status === 'unverified') await db.auth.mfa.unenroll({ factorId: f.id });
+        const { data, error: enrollError } = await db.auth.mfa.enroll({ factorType: 'totp' });
+        if (enrollError) return say(enrollError.message);
+        factorId = data.id;
+        (el('qr') as HTMLImageElement).src = data.totp.qr_code;
+        el('secret').textContent = data.totp.secret;
+      }
+      show('code');
+    }
+
+    el('login').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const f = new FormData(form);
+      say('Logging in…');
+      const { error } = await db.auth.signInWithPassword({ email: String(f.get('email')), password: String(f.get('password')) });
+      if (error) return say(error.message);
+      form.reset(); say(); route();
+    });
+
+    el('code').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const form = e.target as HTMLFormElement;
+      const { error } = await db.auth.mfa.challengeAndVerify({ factorId, code: String(new FormData(form).get('code')) });
+      form.reset();
+      if (error) return say('That code did not work. Try the current one.');
+      say(); route();
+    });
+
+    el('logout').addEventListener('click', async () => {
+      await db.auth.signOut();
+      el('list').replaceChildren();
+      say('You are logged out.'); show('login');
+    });
+
+    el('upload').addEventListener('change', async (e) => {
+      const input = e.target as HTMLInputElement;
+      const failed: string[] = [];
+      const files = [...(input.files ?? [])];
+      for (const [i, file] of files.entries()) {
+        say(`Uploading ${i + 1} of ${files.length}: ${file.name}`);
+        const { error } = await bucket.upload(toKey(file.name), file);
+        if (error) failed.push(`${file.name} (${error.message})`);
+      }
+      input.value = '';
+      await refresh();
+      say(failed.length ? `Not uploaded: ${failed.join(', ')}` : `Uploaded ${files.length} ${files.length === 1 ? 'file' : 'files'}.`);
+    });
+
+    async function refresh() {
+      const { data, error } = await bucket.list('', { limit: 1000, sortBy: { column: 'created_at', order: 'desc' } });
+      if (error) return say(error.message);
+      const files = data.filter((f) => f.id);
+      el('empty').hidden = files.length > 0;
+      el('list').replaceChildren(...files.map(row));
+    }
+
+    function row(file: { name: string; created_at: string | null; metadata: Record<string, any> | null }) {
+      const name = fromKey(file.name);
+      const li = document.createElement('li');
+      const label = document.createElement('bdi');
+      label.textContent = name;
+      const info = document.createElement('span');
+      const kb = (file.metadata?.size ?? 0) / 1024;
+      info.textContent = `${kb > 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.ceil(kb) + ' KB'}, ${new Date(file.created_at ?? 0).toLocaleDateString('en-GB')}`;
+      const button = (text: string, act: () => void) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'plain'; b.textContent = text;
+        b.setAttribute('aria-label', `${text} ${name}`);
+        b.addEventListener('click', act);
+        return b;
+      };
+      li.append(label, info, button('Download', async () => {
+        const { data, error } = await bucket.download(file.name);
+        if (error) return say(error.message);
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(data); a.download = name;
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+      }), button('Delete', async () => {
+        if (!confirm(`Delete “${name}”? This cannot be undone.`)) return;
+        const { error } = await bucket.remove([file.name]);
+        if (error) return say(error.message);
+        await refresh(); say(`Deleted ${name}.`);
+      }));
+      return li;
+    }
+    route();
+  }
+</script>
+
+<style is:global>
+  #msg:empty { display: none; }
+  #login, #code { max-width: 24rem; }
+  #login label, #code label { display: block; font-weight: 650; margin-bottom: 1.1rem; }
+  #login input, #code input { display: block; width: 100%; font: inherit; padding: .6rem .7rem; margin-top: .3rem; border: 2px solid var(--quiet); border-radius: 3px; }
+  .bar { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.5rem; }
+  .bar label { position: relative; }
+  .bar label:focus-within { outline: 3px solid var(--steel); outline-offset: 3px; }
+  #upload { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+  #list { list-style: none; margin: 0; padding: 0; }
+  #list li { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; padding: .8rem 0; border-top: 1px solid var(--line); }
+  #list bdi { flex: 1 1 16rem; text-align: left; overflow-wrap: anywhere; font-weight: 650; }
+  #list span { color: var(--quiet); }
+  #list button { padding: .45rem .8rem .35rem; }
+</style>

@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+const projects = [
+  { title: 'Predicting brace behaviour with deep learning', when: 'Published 2024', text: 'LSTM and ResNet models that predict the force and displacement of replaceable-fuse braces, checked against laboratory tests and finite element models.', tools: 'Deep learning, ABAQUS', link: ['Read the paper', 'https://doi.org/10.1016/j.istruc.2024.106484'] },
+  { title: 'School timetable optimisation', when: 'Ministry of Education', text: 'Automating school workflows and optimising the timetable.', tools: 'Python, Excel' },
+  { title: 'Earthquake analysis of a 10-storey building', when: 'Seismic analysis', text: 'Incremental dynamic analysis under 40 recorded earthquakes, with a software interface I programmed to drive the IDARC 2D package.', tools: 'IDARC 2D' },
+  { title: 'Beams from recycled concrete', when: '2014 to 2016', text: 'Laboratory testing of reinforced concrete beams made with recycled aggregate from the UAE, funded by Beeah Group.', tools: 'Laboratory testing, ACI 318', link: ['Read the paper', 'https://doi.org/10.3390/buildings13102597'] },
+  { title: 'Housing and infrastructure in the UAE', when: '2011 to 2016', text: 'Supervised 123 villas in Ajman and 112 in Fujairah, and the Vehicle Inspection Center in Ghayathi. Designed and supervised infrastructure for a residential compound in Al Falah, Abu Dhabi.', tools: 'Al Attas Contracting' },
+];
+---
+<Base title="Projects" description="Research, software, teaching and construction projects by Abdullah M. Sagheer.">
+  <div class="head"><div class="wrap"><h1>Projects</h1><p>Work from the laboratory, the classroom and the building site.</p></div></div>
+  {projects.map((p) => (
+    <article class="section"><div class="wrap split">
+      <p class="quiet side">{p.when}</p>
+      <div><h2>{p.title}</h2><p class="text">{p.text}</p><p class="quiet">{p.tools}</p>{p.link && <p><a href={p.link[1]}>{p.link[0]}</a></p>}</div>
+    </div></article>
+  ))}
+</Base>
+<style>.text { margin: .7rem 0 .4rem; } .side { margin: .25rem 0 0; } div > p:last-child { margin-bottom: 0; }</style>

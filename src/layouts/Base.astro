@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+interface Props { title?: string; description?: string; noindex?: boolean }
+const { title, description = site.description, noindex = false } = Astro.props;
+const full = title ? `${title} | ${site.name}` : `${site.name}, structural engineer and instructor`;
+const nav = [['Research', '/research/'], ['Projects', '/projects/'], ['Blog', '/blog/'], ['CV', '/cv/']];
+const here = Astro.url.pathname;
+const url = new URL(here, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <meta name="theme-color" content="#ccd28b" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a class="name" href="/">{site.name}</a>
+        <nav aria-label="Main">
+          {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <span>{site.name}, Abu Dhabi</span>
+        <a href={`mailto:${site.email}`}>Email</a>
+        <a href={site.scholar}>Google Scholar</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>

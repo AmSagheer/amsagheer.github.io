@@ -1,0 +1,82 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data/publications';
+import { site } from '../site';
+const jobs = [
+  { when: '2016 to present', role: 'Creative Design and Innovation Instructor and Trainer', org: 'Ministry of Education, UAE', points: [
+    'Teach AI and machine learning, 3D modelling and printing, electrical circuits, programming and robotics.',
+    'Develop course materials, rubrics and assessments, and supervise student innovation projects.',
+    'Train teachers in STEAM teaching and technology use.',
+    'Automate school workflows and optimise timetables with Python and Excel.'] },
+  { when: '2014 to 2016', role: 'Graduate Teaching Assistant', org: 'American University of Sharjah', points: [
+    'Taught computer-aided design with AutoCAD and MATLAB.',
+    'Graded Theory of Structures, Construction Materials and Bridge Design.',
+    'Mentored senior-year students on their projects.'] },
+  { when: '2011 to 2016', role: 'Project Engineer', org: 'Al Attas Contracting and General Maintenance Est., UAE', points: [
+    'Supervised residential compounds of 123 villas in Ajman and 112 in Fujairah, and the Vehicle Inspection Center in Ghayathi.',
+    'Designed and supervised infrastructure for a residential compound in Al Falah, Abu Dhabi.',
+    'Handled planning, material approvals, government NOCs and HSE compliance.'] },
+];
+const education = [
+  { when: '2023', title: 'Nanodegree, Data Analytics and Visualization', org: 'Udacity, on an AGF scholarship' },
+  { when: '2014 to 2016', title: 'MSc in Civil Engineering', org: 'American University of Sharjah, UAE', note: 'Thesis: Shear Strength of Reinforced Concrete Beams Made with Recycled Aggregate' },
+  { when: '2006 to 2011', title: 'BSc in Civil Engineering', org: 'Al Baath University, Syria', note: 'Senior project: Seismic and Structural Study and Design for Residential Building' },
+];
+const courses = [
+  ['Foundations of Business Intelligence', 'Google, 2023'],
+  ['Convolutional Neural Networks in TensorFlow', 'DeepLearning.AI, 2022'],
+  ['Introduction to TensorFlow for AI, Machine Learning and Deep Learning', 'DeepLearning.AI, 2022'],
+  ['Machine Learning Models in Science', 'Coursera, 2021'],
+  ['Python for Data Science, AI and Development', 'Coursera, 2021'],
+  ['Data Science and Analytics Introduction', 'IBM, 2020'],
+];
+const journal = publications.filter((p) => p.kind === 'journal');
+const conference = publications.filter((p) => p.kind === 'conference');
+---
+<Base title="CV" description="Curriculum vitae of Abdullah M. Sagheer, MSc: structural engineer, researcher and STEAM instructor in Abu Dhabi.">
+  <div class="head"><div class="wrap">
+    <h1>Abdullah M. Sagheer, MSc</h1>
+    <p>Structural engineer, researcher and STEAM instructor in Abu Dhabi, UAE.</p>
+    <p class="contact"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.linkedin}>linkedin.com/in/abdullah-sagheer</a></p>
+    <p class="noprint"><a class="button" href="/Abdullah-Sagheer-CV.pdf" download>Download PDF</a></p>
+  </div></div>
+
+  <section class="section"><div class="wrap split"><h2>Experience</h2><ul class="list">
+    {jobs.map((j) => <li><h3>{j.role}</h3><p>{j.org}, {j.when}</p><ul class="points">{j.points.map((x) => <li>{x}</li>)}</ul></li>)}
+  </ul></div></section>
+
+  <section class="section"><div class="wrap split"><h2>Education</h2><ul class="list">
+    {education.map((e) => <li><h3>{e.title}</h3><p>{e.org}, {e.when}</p>{e.note && <p class="quiet">{e.note}</p>}</li>)}
+  </ul></div></section>
+
+  <section class="section"><div class="wrap split"><h2>Journal papers</h2><ul class="list refs">
+    {journal.map((p) => <li>{p.authors}. {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
+  </ul></div></section>
+  <section class="section"><div class="wrap split"><h2>Conference papers</h2><ul class="list refs">
+    {conference.map((p) => <li>{p.authors}. {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
+  </ul></div></section>
+
+  <section class="section"><div class="wrap split"><h2>Awards and service</h2><ul class="list refs">
+    <li>Research Assistantship on a Beeah Group project studying recycled concrete aggregate in structural members</li>
+    <li>Graduate Teaching Assistantship for the full MSc, American University of Sharjah</li>
+    <li>Co-founder and first treasurer, Graduate Student Association, American University of Sharjah, 2016</li>
+  </ul></div></section>
+
+  <section class="section"><div class="wrap split"><h2>Skills</h2><ul class="list refs">
+    <li><b>Structural:</b> ABAQUS, IDARC 2D, AutoCAD, laboratory testing</li>
+    <li><b>Programming and data:</b> Python, MATLAB, SQL, Power BI, Excel, Arduino</li>
+    <li><b>Languages:</b> Arabic (native), English (IELTS 7.5), Spanish (beginner)</li>
+  </ul></div></section>
+
+  <section class="section"><div class="wrap split"><h2>Courses</h2><ul class="list refs">
+    {courses.map(([a, b]) => <li>{a}, <span class="quiet">{b}</span></li>)}
+  </ul></div></section>
+</Base>
+<style>
+  .contact { font-size: 1.125rem; display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
+  .points { list-style: disc; margin: .6rem 0 0; padding-left: 1.15rem; max-width: 68ch; }
+  .points li { margin-bottom: .3rem; }
+  .refs { gap: .8rem; }
+  .refs li { max-width: 72ch; }
+  @media print { .refs { gap: 1.6mm; } .points { margin-top: 1mm; } .points li { margin-bottom: .5mm; } .contact { font-size: 10pt; } }
+</style>

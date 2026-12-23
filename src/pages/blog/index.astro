@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, formatDate } from '../../lib/posts';
+const posts = await getPosts();
+---
+<Base title="Blog" description="Notes on structures, machine learning and teaching engineering.">
+  <div class="head"><div class="wrap"><h1>Blog</h1><p>Notes on structures, machine learning and teaching engineering.</p></div></div>
+  <div class="section"><div class="wrap">
+    {posts.length === 0 && <p>The first post is on its way. You can follow by <a href="/rss.xml">RSS</a>.</p>}
+    <ul class="list">
+      {posts.map((p) => (
+        <li class="split"><p class="quiet"><time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date)}</time></p>
+          <div><h2><a href={`/blog/${p.id}/`}>{p.data.title}</a>{p.data.draft && ' (draft)'}</h2><p>{p.data.summary}</p></div></li>
+      ))}
+    </ul>
+  </div></div>
+</Base>

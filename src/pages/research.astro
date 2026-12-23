@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Pub from '../components/Pub.astro';
+import { publications } from '../data/publications';
+import { site } from '../site';
+const areas = [
+  { id: 'braces', title: 'Buckling-restrained braces', text: 'A buckling-restrained brace is a steel core held inside a sleeve, so it yields in tension and compression without buckling. My co-authors and I tested a version whose fuse can be replaced after an earthquake, and modelled it in ABAQUS. I then trained LSTM and ResNet models to predict its cyclic response without the cost of a full finite element run. I am extending this with physics-informed neural networks.' },
+  { id: 'concrete', title: 'Recycled and fibre-reinforced concrete', text: 'My MSc thesis tested reinforced concrete beams made with recycled coarse aggregate produced in the UAE, and compared their shear strength and cracking with the ACI 318 code. The work was part of a project funded by Beeah Group. I have also modelled the shear behaviour of short beams reinforced with glass fibre bars.' },
+  { id: 'walls', title: 'Steel plate shear walls', text: 'A parametric study of what governs the behaviour of these walls, which resist sideways loads from wind and earthquakes.' },
+];
+---
+<Base title="Research" description="Publications and research areas: buckling-restrained braces, recycled aggregate concrete and steel plate shear walls.">
+  <div class="head"><div class="wrap">
+    <h1>Research</h1>
+    <p>Five journal papers and three conference papers, grouped by subject. Citations are on <a href={site.scholar}>Google Scholar</a>.</p>
+  </div></div>
+  {areas.map((a) => (
+    <section class="section" id={a.id}>
+      <div class="wrap split">
+        <h2>{a.title}</h2>
+        <div>
+          <p class="intro">{a.text}</p>
+          <ul class="list">{publications.filter((p) => p.topic === a.id).map((pub) => <Pub pub={pub} />)}</ul>
+        </div>
+      </div>
+    </section>
+  ))}
+</Base>
+<style>.intro { margin-bottom: 2rem; }</style>
