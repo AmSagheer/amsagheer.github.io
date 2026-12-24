@@ -32,7 +32,7 @@ export const publications: Publication[] = [
   {
     authors: 'Z. A. Al-Sadoon, A. S. Karzad, A. Sagheer, M. AlHamaydeh',
     title: 'Replaceable fuse buckling-restrained brace (BRB): Experimental cyclic qualification testing and NLFEA modeling',
-    venue: 'Structures, vol. 39, pp. 997–1015', year: 2022, kind: 'journal', topic: 'braces',
+    venue: 'Structures, vol. 39, pp. 997–1015', year: 2022, doi: '10.1016/j.istruc.2022.03.081', kind: 'journal', topic: 'braces',
   },
   {
     authors: 'Z. A. Al-Sadoon, A. S. Karzad, A. Sagheer, M. AlHamaydeh',
