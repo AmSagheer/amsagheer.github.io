@@ -1,9 +1,9 @@
 ---
-import type { Publication } from '../data/publications';
+import { paperLink, type Publication } from '../data/publications';
 const { pub } = Astro.props as { pub: Publication };
 ---
 <li>
-  <h3>{pub.doi ? <a href={`https://doi.org/${pub.doi}`}>{pub.title}</a> : pub.title}</h3>
+  <h3>{paperLink(pub) ? <a href={paperLink(pub)}>{pub.title}</a> : pub.title}</h3>
   <p>{pub.authors}</p>
   <p class="quiet">{pub.venue}, {pub.year}</p>
 </li>

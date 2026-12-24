@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { publications } from '../data/publications';
+import { paperLink, publications } from '../data/publications';
 import { site } from '../site';
 const jobs = [
   { when: '2016 to present', role: 'Creative Design and Innovation Instructor and Trainer', org: 'Ministry of Education, UAE', points: [
@@ -51,10 +51,10 @@ const conference = publications.filter((p) => p.kind === 'conference');
   </ul></div></section>
 
   <section class="section"><div class="wrap narrow split"><div class="title"><h2>Journal papers</h2></div><ul class="list refs">
-    {journal.map((p) => <li>{p.authors}. {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
+    {journal.map((p) => <li>{p.authors}. {paperLink(p) ? <a href={paperLink(p)}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
   </ul></div></section>
   <section class="section soft"><div class="wrap narrow split"><div class="title"><h2>Conference papers</h2></div><ul class="list refs">
-    {conference.map((p) => <li>{p.authors}. {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
+    {conference.map((p) => <li>{p.authors}. {paperLink(p) ? <a href={paperLink(p)}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
   </ul></div></section>
 
   <section class="section"><div class="wrap narrow split"><div class="title"><h2>Awards and service</h2></div><ul class="list refs">

@@ -4,9 +4,12 @@ export type Publication = {
   venue: string;
   year: number;
   doi?: string;
+  url?: string; // only for papers without a DOI
   kind: 'journal' | 'conference';
   topic: 'braces' | 'concrete' | 'walls';
 };
+
+export const paperLink = (p: Publication) => (p.doi ? `https://doi.org/${p.doi}` : p.url);
 
 export const publications: Publication[] = [
   {
@@ -37,7 +40,8 @@ export const publications: Publication[] = [
   {
     authors: 'Z. A. Al-Sadoon, A. S. Karzad, A. Sagheer, M. AlHamaydeh',
     title: 'Proof-of-concept and experimental qualification for a repairable buckling-restrained brace (BRB)',
-    venue: '3rd Coordinating Engineering for Sustainability and Resilience', year: 2022, kind: 'conference', topic: 'braces',
+    venue: '3rd Coordinating Engineering for Sustainability and Resilience', year: 2022,
+    url: 'https://www.researchgate.net/publication/363011645_Proof-of-Concept_and_Experimental_Qualification_for_a_Repairable_Buckling-Restrained_Brace_BRB', kind: 'conference', topic: 'braces',
   },
   {
     authors: 'A. Sagher, F. Abed',

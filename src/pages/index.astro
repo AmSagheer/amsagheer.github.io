@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BraceTest from '../components/BraceTest.astro';
 import Icon from '../components/Icon.astro';
-import { publications } from '../data/publications';
+import { paperLink, publications } from '../data/publications';
 import { getPosts, formatDate } from '../lib/posts';
 import { site } from '../site';
 import photo from '../data/abdullah-sagheer.jpg';
@@ -70,7 +70,7 @@ const person = {
     <div class="wrap">
       <div class="title"><h2>Recent papers</h2></div>
       <ul class="cards">
-        {publications.slice(0, 3).map((p) => <li class="card"><h3>{p.title}</h3><p class="quiet">{p.venue}, {p.year}</p><a class="go" href={`https://doi.org/${p.doi}`}>Read the paper<span class="sr">: {p.title}</span></a></li>)}
+        {publications.slice(0, 3).map((p) => <li class="card"><h3>{p.title}</h3><p class="quiet">{p.venue}, {p.year}</p><a class="go" href={paperLink(p)}>Read the paper<span class="sr">: {p.title}</span></a></li>)}
       </ul>
       <p class="more"><a href="/research/">All {publications.length} publications</a></p>
     </div>
