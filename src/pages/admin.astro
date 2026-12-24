@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 <Base title="Private files" noindex>
   <div class="head"><div class="wrap"><h1>Private files</h1></div></div>
-  <div class="section"><div class="wrap">
+  <div class="section"><div class="wrap narrow">
     <noscript><p>This page needs JavaScript.</p></noscript>
     <p id="msg" role="status" aria-live="polite"></p>
 
@@ -162,9 +162,11 @@ import Base from '../layouts/Base.astro';
 
 <style is:global>
   #msg:empty { display: none; }
-  #login, #code { max-width: 24rem; }
+  #login, #code { max-width: 24rem; margin-inline: auto; }
+  #qr { background: #fff; }
+  #setup { text-align: center; }
   #login label, #code label { display: block; font-weight: 650; margin-bottom: 1.1rem; }
-  #login input, #code input { display: block; width: 100%; font: inherit; padding: .6rem .7rem; margin-top: .3rem; border: 2px solid var(--quiet); border-radius: 3px; }
+  #login input, #code input { display: block; width: 100%; font: inherit; padding: .6rem .7rem; margin-top: .3rem; border: 1px solid var(--quiet); border-radius: .5rem; background: var(--card); color: var(--ink); }
   .bar { display: flex; flex-wrap: wrap; gap: .7rem; margin-bottom: 1.5rem; }
   .bar label { position: relative; }
   .bar label:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
@@ -173,5 +175,5 @@ import Base from '../layouts/Base.astro';
   #list li { display: flex; flex-wrap: wrap; gap: .4rem .8rem; align-items: center; padding: .8rem 0; border-top: 1px solid var(--line); }
   #list bdi { flex: 1 1 16rem; text-align: left; overflow-wrap: anywhere; font-weight: 650; }
   #list span { color: var(--quiet); }
-  #list button { padding: .45rem .8rem .35rem; }
+  #list button { padding: .45rem 1rem; }
 </style>

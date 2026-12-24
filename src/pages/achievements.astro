@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { site } from '../site';
-type Item = { title: string; when: string; text: string; link?: [string, string] };
+type Item = { icon: string; title: string; when: string; text: string; link?: [string, string] };
 const achievements: Item[] = [
-  { title: 'Predicting brace behaviour with deep learning', when: 'Published 2024', text: 'LSTM and ResNet models that predict the force and displacement of replaceable-fuse braces, checked against laboratory tests and finite element models.', link: ['Read the paper', 'https://doi.org/10.1016/j.istruc.2024.106484'] },
-  { title: 'Data Analytics and Visualization Nanodegree', when: '2023', text: 'A project-based Udacity programme, completed on an AGF scholarship.' },
-  { title: 'Data Analytics Virtual Experience', when: 'June 2022', text: 'Completed with Accenture North America.' },
-  { title: 'School timetable optimisation', when: 'Ministry of Education', text: 'Automating school workflows and optimising the timetable with Python and Excel.' },
-  { title: 'Graduate Student Association', when: '2016', text: 'Co-founder and first treasurer of the association at the American University of Sharjah.' },
-  { title: 'Mentoring senior-year students', when: '2015 to 2016', text: 'Guided and assisted final-year students with their projects while I was a graduate student.' },
-  { title: 'Beams from recycled concrete', when: '2014 to 2016', text: 'Laboratory testing of reinforced concrete beams made with recycled aggregate from the UAE, funded by Beeah Group.', link: ['Read the paper', 'https://doi.org/10.3390/buildings13102597'] },
-  { title: 'Earthquake analysis of a 10-storey building', when: 'Seismic analysis', text: 'Incremental dynamic analysis under 40 recorded earthquakes, with a software interface I programmed to drive the IDARC 2D package.' },
-  { title: 'Housing and infrastructure in the UAE', when: '2011 to 2016', text: 'Supervised 123 villas in Ajman and 112 in Fujairah, and the Vehicle Inspection Center in Ghayathi. Designed and supervised infrastructure for a residential compound in Al Falah, Abu Dhabi.' },
+  { icon: 'brain', title: 'Predicting brace behaviour with deep learning', when: 'Published 2024', text: 'LSTM and ResNet models that predict the force and displacement of replaceable-fuse braces, checked against laboratory tests and finite element models.', link: ['Read the paper', 'https://doi.org/10.1016/j.istruc.2024.106484'] },
+  { icon: 'certificate', title: 'Data Analytics and Visualization Nanodegree', when: '2023', text: 'A project-based Udacity programme, completed on an AGF scholarship.' },
+  { icon: 'chart-histogram', title: 'Data Analytics Virtual Experience', when: 'June 2022', text: 'Completed with Accenture North America.' },
+  { icon: 'calendar-time', title: 'School timetable optimisation', when: 'Ministry of Education', text: 'Automating school workflows and optimising the timetable with Python and Excel.' },
+  { icon: 'users-group', title: 'Graduate Student Association', when: '2016', text: 'Co-founder and first treasurer of the association at the American University of Sharjah.' },
+  { icon: 'heart-handshake', title: 'Mentoring senior-year students', when: '2015 to 2016', text: 'Guided and assisted final-year students with their projects while I was a graduate student.' },
+  { icon: 'recycle', title: 'Beams from recycled concrete', when: '2014 to 2016', text: 'Laboratory testing of reinforced concrete beams made with recycled aggregate from the UAE, funded by Beeah Group.', link: ['Read the paper', 'https://doi.org/10.3390/buildings13102597'] },
+  { icon: 'building-skyscraper', title: 'Earthquake analysis of a 10-storey building', when: 'Seismic analysis', text: 'Incremental dynamic analysis under 40 recorded earthquakes, with a software interface I programmed to drive the IDARC 2D package.' },
+  { icon: 'home-2', title: 'Housing and infrastructure in the UAE', when: '2011 to 2016', text: 'Supervised 123 villas in Ajman and 112 in Fujairah, and the Vehicle Inspection Center in Ghayathi. Designed and supervised infrastructure for a residential compound in Al Falah, Abu Dhabi.' },
 ];
 const training: [string, string, string][] = [
   ['2023', 'Foundations of Business Intelligence', 'Google'],
@@ -35,33 +36,31 @@ const training: [string, string, string][] = [
   </div></div>
 
   <section class="section" id="achievements"><div class="wrap">
-    <h2>Selected Achievements</h2>
-    <ul class="list">
+    <div class="title"><h2>Selected Achievements</h2></div>
+    <ul class="cards">
       {achievements.map((a) => (
-        <li class="split">
-          <p class="quiet when">{a.when}</p>
-          <div><h3>{a.title}</h3><p>{a.text}</p>{a.link && <p><a href={a.link[1]}>{a.link[0]}</a></p>}</div>
-        </li>
+        <li class="card"><Icon name={a.icon} size={36} /><h3>{a.title}</h3><p class="quiet when">{a.when}</p><p>{a.text}</p>{a.link && <a class="go" href={a.link[1]}>{a.link[0]}</a>}</li>
       ))}
     </ul>
   </div></section>
 
-  <section class="section" id="development"><div class="wrap">
-    <h2>Professional Development</h2>
-    <ul class="list courses">
+  <section class="section soft" id="development"><div class="wrap">
+    <div class="title"><h2>Professional Development</h2></div>
+    <ul class="courses">
       {training.map(([year, title, by]) => (
-        <li class="split"><p class="quiet when">{year}</p><div><h3>{title}</h3><p>{by}</p></div></li>
+        <li><Icon name="circle-check" /><div><h3>{title}</h3><p class="quiet">{by}, {year}</p></div></li>
       ))}
     </ul>
     <p class="more"><a href={`${site.linkedin}/details/certifications/`}>See all certificates on LinkedIn</a></p>
   </div></section>
 </Base>
 <style>
-  h1 { max-width: 20ch; }
-  h2 { margin-bottom: 1.75rem; }
-  .split { row-gap: .2rem; }
-  .when { margin: 0; }
-  .courses { gap: 1.1rem; }
-  .courses p { margin-top: 0; }
-  .more { margin: 2rem 0 0; }
+  .section:first-of-type { padding-top: 2rem; }
+  .card .when { margin-top: .15rem; }
+  .courses { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 3rem; }
+  .courses li { display: flex; gap: .9rem; }
+  .courses :global(.icon) { color: var(--link); }
+  .courses p { margin: 0; }
+  .more { text-align: center; margin: 2.5rem 0 0; font-weight: 600; }
+  @media (min-width: 48rem) { .courses { grid-template-columns: 1fr 1fr; } }
 </style>

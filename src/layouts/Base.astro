@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import Icon from '../components/Icon.astro';
 import { site } from '../site';
 interface Props { title?: string; description?: string; noindex?: boolean }
 const { title, description = site.description, noindex = false } = Astro.props;
@@ -18,7 +19,15 @@ const url = new URL(here, Astro.site);
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
-    <meta name="theme-color" content="#1c4b87" />
+    <meta name="theme-color" content="#0161ef" />
+    <script is:inline>
+      // Runs before the page is drawn, so a saved dark choice does not flash white.
+      (function (r) {
+        var saved; try { saved = localStorage.getItem('theme'); } catch (e) {}
+        r.classList.add('js');
+        r.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+      })(document.documentElement);
+    </script>
     <meta property="og:title" content={full} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
@@ -31,19 +40,37 @@ const url = new URL(here, Astro.site);
     <header class="top">
       <div class="wrap">
         <a class="name" href="/">{site.name}</a>
-        <nav aria-label="Main">
+        <button class="round" id="theme" type="button" aria-label="Switch between light and dark"><span class="light"><Icon name="sun" size={20} /></span><span class="dark"><Icon name="moon" size={20} /></span></button>
+        <button class="round" id="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span class="bars"><Icon name="menu-2" /></span><span class="shut"><Icon name="x" /></span></button>
+        <nav id="nav" aria-label="Main">
           {nav.map(([label, href]) => <a href={href} aria-current={here.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         </nav>
+        <a class="button" href={`mailto:${site.email}`}>Contact me</a>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">
       <div class="wrap">
-        <span>{site.name}, Abu Dhabi</span>
-        <a href={`mailto:${site.email}`}>Email</a>
-        <a href={site.scholar}>Google Scholar</a>
-        <a href={site.linkedin}>LinkedIn</a>
+        <div class="who"><span class="name">{site.name}</span><p>Structural engineer and instructor, Abu Dhabi</p></div>
+        <div><h2>Pages</h2><ul>{nav.map(([label, href]) => <li><a href={href}>{label}</a></li>)}</ul></div>
+        <div><h2>Find me</h2><ul>
+          <li><a href={`mailto:${site.email}`}>Email</a></li>
+          <li><a href={site.scholar}>Google Scholar</a></li>
+          <li><a href={site.linkedin}>LinkedIn</a></li>
+        </ul></div>
       </div>
     </footer>
+    <script>
+      const root = document.documentElement;
+      document.getElementById('theme')!.addEventListener('click', () => {
+        const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        root.dataset.theme = next;
+        try { localStorage.setItem('theme', next); } catch {}
+      });
+      const top = document.querySelector('.top')!, menu = document.getElementById('menu')!;
+      const set = (open: boolean) => { top.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+      menu.addEventListener('click', () => set(!top.classList.contains('open')));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && top.classList.contains('open')) { set(false); menu.focus(); } });
+    </script>
   </body>
 </html>

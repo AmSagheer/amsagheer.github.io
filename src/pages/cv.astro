@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
 import { publications } from '../data/publications';
 import { site } from '../site';
 const jobs = [
@@ -38,45 +39,50 @@ const conference = publications.filter((p) => p.kind === 'conference');
     <h1>Abdullah M. Sagheer, MSc</h1>
     <p>Structural engineer, researcher and STEAM instructor in Abu Dhabi, UAE.</p>
     <p class="contact"><a href={`mailto:${site.email}`}>{site.email}</a> <a href={site.linkedin}>linkedin.com/in/abdullah-sagheer</a></p>
-    <p class="noprint"><a class="button" href="/Abdullah-Sagheer-CV.pdf" download>Download PDF</a></p>
+    <p class="noprint"><a class="button" href="/Abdullah-Sagheer-CV.pdf" download><Icon name="download" size={20} />Download PDF</a></p>
   </div></div>
 
-  <section class="section"><div class="wrap split"><h2>Experience</h2><ul class="list">
-    {jobs.map((j) => <li><h3>{j.role}</h3><p>{j.org}, {j.when}</p><ul class="points">{j.points.map((x) => <li>{x}</li>)}</ul></li>)}
+  <section class="section"><div class="wrap narrow split"><div class="title"><h2>Experience</h2></div><ul class="steps">
+    {jobs.map((j) => <li><Icon name="briefcase" /><h3>{j.role}</h3><p>{j.org}, {j.when}</p><ul class="points">{j.points.map((x) => <li>{x}</li>)}</ul></li>)}
   </ul></div></section>
 
-  <section class="section"><div class="wrap split"><h2>Education</h2><ul class="list">
-    {education.map((e) => <li><h3>{e.title}</h3><p>{e.org}, {e.when}</p>{e.note && <p class="quiet">{e.note}</p>}</li>)}
+  <section class="section soft"><div class="wrap narrow split"><div class="title"><h2>Education</h2></div><ul class="steps">
+    {education.map((e) => <li><Icon name="school" /><h3>{e.title}</h3><p>{e.org}, {e.when}</p>{e.note && <p class="quiet">{e.note}</p>}</li>)}
   </ul></div></section>
 
-  <section class="section"><div class="wrap split"><h2>Journal papers</h2><ul class="list refs">
+  <section class="section"><div class="wrap narrow split"><div class="title"><h2>Journal papers</h2></div><ul class="list refs">
     {journal.map((p) => <li>{p.authors}. {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
   </ul></div></section>
-  <section class="section"><div class="wrap split"><h2>Conference papers</h2><ul class="list refs">
+  <section class="section soft"><div class="wrap narrow split"><div class="title"><h2>Conference papers</h2></div><ul class="list refs">
     {conference.map((p) => <li>{p.authors}. {p.doi ? <a href={`https://doi.org/${p.doi}`}>{p.title}</a> : p.title}. <i>{p.venue}</i>, {p.year}.</li>)}
   </ul></div></section>
 
-  <section class="section"><div class="wrap split"><h2>Awards and service</h2><ul class="list refs">
+  <section class="section"><div class="wrap narrow split"><div class="title"><h2>Awards and service</h2></div><ul class="list refs">
     <li>Research Assistantship on a Beeah Group project studying recycled concrete aggregate in structural members</li>
     <li>Graduate Teaching Assistantship for the full MSc, American University of Sharjah</li>
     <li>Co-founder and first treasurer, Graduate Student Association, American University of Sharjah, 2016</li>
   </ul></div></section>
 
-  <section class="section"><div class="wrap split"><h2>Skills</h2><ul class="list refs">
+  <section class="section soft"><div class="wrap narrow split"><div class="title"><h2>Skills</h2></div><ul class="list refs">
     <li><b>Structural:</b> ABAQUS, IDARC 2D, AutoCAD, laboratory testing</li>
     <li><b>Programming and data:</b> Python, MATLAB, SQL, Power BI, Excel, Arduino</li>
     <li><b>Languages:</b> Arabic (native), English (IELTS 7.5), Spanish (beginner)</li>
   </ul></div></section>
 
-  <section class="section"><div class="wrap split"><h2>Courses</h2><ul class="list refs">
+  <section class="section"><div class="wrap narrow split"><div class="title"><h2>Courses</h2></div><ul class="list refs">
     {courses.map(([a, b]) => <li>{a}, <span class="quiet">{b}</span></li>)}
   </ul></div></section>
 </Base>
 <style>
-  .contact { font-size: 1.125rem; display: flex; flex-wrap: wrap; gap: .2rem 1.5rem; }
-  .points { list-style: disc; margin: .6rem 0 0; padding-left: 1.15rem; max-width: 68ch; }
+  .head .contact { font-size: 1.0625rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .2rem 1.5rem; }
+  .section { padding-block: clamp(2.25rem, 5vw, 3.5rem); }
+  .title { margin-bottom: 1.75rem; }
+  .points { list-style: disc; margin: .7rem 0 0; padding-left: 1.15rem; }
   .points li { margin-bottom: .3rem; }
-  .refs { gap: .8rem; }
-  .refs li { max-width: 72ch; }
-  @media print { .refs { gap: 1.6mm; } .points { margin-top: 1mm; } .points li { margin-bottom: .5mm; } .contact { font-size: 10pt; } }
+  .refs { gap: .9rem; }
+  @media print {
+    .section { padding-block: 4.5mm; } .title { margin: 0; } .refs { gap: 1.6mm; }
+    .points { margin-top: 1mm; } .points li { margin-bottom: .5mm; }
+    .head .contact { font-size: 9.5pt; justify-content: flex-start; }
+  }
 </style>

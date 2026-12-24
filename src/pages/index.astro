@@ -2,11 +2,21 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BraceTest from '../components/BraceTest.astro';
-import Pub from '../components/Pub.astro';
+import Icon from '../components/Icon.astro';
 import { publications } from '../data/publications';
 import { getPosts, formatDate } from '../lib/posts';
 import { site } from '../site';
 import photo from '../data/abdullah-sagheer.jpg';
+const areas = [
+  { id: 'braces', icon: 'arrows-horizontal', title: 'Buckling-restrained braces', text: 'Steel braces with a fuse that can be replaced after an earthquake, tested in the laboratory and predicted with deep learning.' },
+  { id: 'concrete', icon: 'recycle', title: 'Recycled and fibre-reinforced concrete', text: 'How beams made with recycled aggregate from the UAE, or reinforced with glass fibre bars, carry shear.' },
+  { id: 'walls', icon: 'wall', title: 'Steel plate shear walls', text: 'What governs the behaviour of walls that resist sideways loads from wind and earthquakes.' },
+];
+const jobs = [
+  { icon: 'brain', role: 'Creative Design and Innovation Instructor and Trainer', org: 'Ministry of Education, UAE', when: '2016 to present' },
+  { icon: 'school', role: 'Graduate Teaching Assistant', org: 'American University of Sharjah', when: '2014 to 2016' },
+  { icon: 'briefcase', role: 'Project Engineer', org: 'Al Attas Contracting and General Maintenance Est., UAE', when: '2011 to 2016' },
+];
 const posts = (await getPosts()).slice(0, 3);
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: Astro.site?.href,
@@ -16,23 +26,21 @@ const person = {
 ---
 <Base>
   <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(person)} />
-  <div class="hero">
-    <div class="wrap grid">
-      <div>
-        <h1>Abdullah M. Sagheer</h1>
-        <p>I am a structural engineer and instructor in Abu Dhabi. I study steel braces that absorb earthquake energy, and I train neural networks to predict how they behave.</p>
-        <p class="actions"><a class="button" href="/cv/">Read my CV</a> <a href="/research/">See my publications</a></p>
-      </div>
-      <BraceTest />
+  <div class="head">
+    <div class="wrap">
+      <h1>Abdullah M. Sagheer</h1>
+      <p>I am a structural engineer and instructor in Abu Dhabi. I study steel braces that absorb earthquake energy, and I train neural networks to predict how they behave.</p>
+      <div class="actions"><a class="button" href="/cv/">Read my CV</a><a class="button plain" href="/research/">See my publications</a></div>
     </div>
   </div>
+  <div class="wrap demo"><BraceTest /></div>
 
-  <section class="section">
-    <div class="wrap split">
-      <Image src={photo} alt="Abdullah M. Sagheer" width={258} height={234} class="photo" loading="eager" />
+  <section class="section soft">
+    <div class="wrap about">
+      <Image src={photo} alt="Abdullah M. Sagheer" width={258} height={234} class="photo" />
       <div>
-        <h2>About</h2>
-        <p class="first">I have taught creative design and innovation for the UAE Ministry of Education since 2016: AI and machine learning, robotics, electronics, programming, and 3D modelling and printing.</p>
+        <h2>About me</h2>
+        <p>I have taught creative design and innovation for the UAE Ministry of Education since 2016: AI and machine learning, robotics, electronics, programming, and 3D modelling and printing.</p>
         <p>Before that I spent five years as a project engineer on housing and infrastructure in the Emirates, and completed an MSc in civil engineering at the American University of Sharjah, where I tested concrete beams made with recycled aggregate.</p>
         <p>I am now extending my work on braces with physics-informed neural networks, so that the models respect the mechanics as well as the data.</p>
       </div>
@@ -40,41 +48,66 @@ const person = {
   </section>
 
   <section class="section">
-    <div class="wrap split">
-      <h2>Recent papers</h2>
-      <div>
-        <ul class="list">{publications.slice(0, 3).map((pub) => <Pub pub={pub} />)}</ul>
-        <p class="more"><a href="/research/">All {publications.length} publications</a></p>
-      </div>
+    <div class="wrap">
+      <div class="title"><h2>What I research</h2></div>
+      <ul class="cards">
+        {areas.map((a) => <li class="card"><Icon name={a.icon} size={36} /><h3>{a.title}</h3><p>{a.text}</p><a class="go" href={`/research/#${a.id}`}>See the papers<span class="sr"> on {a.title.toLowerCase()}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section soft">
+    <div class="wrap">
+      <div class="title"><h2>Work experience</h2></div>
+      <ol class="steps narrow">
+        {jobs.map((j) => <li><Icon name={j.icon} /><h3>{j.role}</h3><p>{j.org}</p><p class="quiet">{j.when}</p></li>)}
+      </ol>
+      <p class="more"><a href="/cv/">Full CV</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="title"><h2>Recent papers</h2></div>
+      <ul class="cards">
+        {publications.slice(0, 3).map((p) => <li class="card"><h3>{p.title}</h3><p class="quiet">{p.venue}, {p.year}</p><a class="go" href={`https://doi.org/${p.doi}`}>Read the paper<span class="sr">: {p.title}</span></a></li>)}
+      </ul>
+      <p class="more"><a href="/research/">All {publications.length} publications</a></p>
     </div>
   </section>
 
   {posts.length > 0 && (
-    <section class="section">
-      <div class="wrap split">
-        <h2>From the blog</h2>
-        <ul class="list">
-          {posts.map((p) => <li><h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.summary}</p><p class="quiet">{formatDate(p.data.date)}</p></li>)}
+    <section class="section soft">
+      <div class="wrap">
+        <div class="title"><h2>From the blog</h2></div>
+        <ul class="cards">
+          {posts.map((p) => <li class="card"><h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3><p>{p.data.summary}</p><p class="quiet">{formatDate(p.data.date)}</p></li>)}
         </ul>
       </div>
     </section>
   )}
 
-  <section class="section">
-    <div class="wrap split">
-      <h2>Contact</h2>
-      <p>For research, teaching or collaboration, write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  <section class="section last">
+    <div class="wrap">
+      <div class="banner">
+        <h2>Work with me</h2>
+        <p>Write to me about research, teaching or collaboration.</p>
+        <a class="button" href={`mailto:${site.email}`}><Icon name="mail" size={20} />{site.email}</a>
+      </div>
     </div>
   </section>
 </Base>
 <style>
-  .hero { padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.25rem, 5vw, 3.5rem); }
-  .grid { display: grid; gap: 2.5rem 4rem; }
-  .hero p { font-size: 1.3rem; line-height: 1.5; margin: 1.4rem 0 0; max-width: 34ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; align-items: center; font-size: 1.125rem !important; }
-  .actions a:not(.button) { color: inherit; }
-  .photo { width: 11rem; height: auto; border-radius: 3px; }
-  .first { margin-top: .8rem; }
-  .more { margin-top: 1.75rem; }
-  @media (min-width: 60rem) { .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; } h1 { font-size: 4.1rem; } }
+  .head { padding-bottom: 0; }
+  .actions { margin-top: 2rem; }
+  .demo { max-width: 67rem; padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(3rem, 7vw, 5rem); }
+  .about { display: grid; gap: 2rem 4rem; align-items: center; }
+  .about h2 { margin-bottom: 1rem; }
+  .about p:last-child { margin: 0; }
+  .photo { width: 16rem; max-width: 100%; height: auto; border-radius: .75rem; box-shadow: var(--shadow); }
+  .more { text-align: center; margin: 2.25rem 0 0; font-weight: 600; }
+  .last { padding-top: 0; }
+  .banner .button { max-width: 100%; padding-inline: 1.25rem; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (min-width: 50rem) { .about { grid-template-columns: 16rem minmax(0, 1fr); } }
 </style>

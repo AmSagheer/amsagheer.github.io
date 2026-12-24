@@ -1,6 +1,6 @@
 # amsagheer.github.io
 
-Personal site of Abdullah M. Sagheer, built with [Astro](https://astro.build).
+Personal site of Abdullah M. Sagheer, built with [Astro](https://astro.build). The look follows the [AstroWind](https://github.com/arthelokyo/astrowind) theme, and the icons are from [Tabler](https://tabler.io/icons) (both MIT).
 
 ## Publish
 1. Put this project in a **public** repository named `amsagheer.github.io`, on the `main` branch.
