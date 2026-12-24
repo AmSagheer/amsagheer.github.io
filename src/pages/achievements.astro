@@ -5,7 +5,7 @@ import { site } from '../site';
 type Item = { icon: string; title: string; when: string; text: string; link?: [string, string] };
 const achievements: Item[] = [
   { icon: 'brain', title: 'Predicting brace behaviour with deep learning', when: 'Published 2024', text: 'LSTM and ResNet models that predict the force and displacement of replaceable-fuse braces, checked against laboratory tests and finite element models.', link: ['Read the paper', 'https://doi.org/10.1016/j.istruc.2024.106484'] },
-  { icon: 'certificate', title: 'Data Analytics and Visualization Nanodegree', when: '2023', text: 'A project-based Udacity programme, completed on an AGF scholarship.' },
+  { icon: 'certificate', title: 'Data Analytics and Visualization Nanodegree', when: '2023', text: 'A project-based Udacity programme, completed on an AGF scholarship.', link: ['View certificate', 'https://confirm.udacity.com/e/055fa792-0521-11ee-8f50-b712d790f14a'] },
   { icon: 'chart-histogram', title: 'Data Analytics Virtual Experience', when: 'June 2022', text: 'Completed with Accenture North America.' },
   { icon: 'calendar-time', title: 'School timetable optimisation', when: 'Ministry of Education', text: 'Automating school workflows and optimising the timetable with Python and Excel.' },
   { icon: 'users-group', title: 'Graduate Student Association', when: '2016', text: 'Co-founder and first treasurer of the association at the American University of Sharjah.' },
@@ -14,19 +14,73 @@ const achievements: Item[] = [
   { icon: 'building-skyscraper', title: 'Earthquake analysis of a 10-storey building', when: 'Seismic analysis', text: 'Incremental dynamic analysis under 40 recorded earthquakes, with a software interface I programmed to drive the IDARC 2D package.' },
   { icon: 'home-2', title: 'Housing and infrastructure in the UAE', when: '2011 to 2016', text: 'Supervised 123 villas in Ajman and 112 in Fujairah, and the Vehicle Inspection Center in Ghayathi. Designed and supervised infrastructure for a residential compound in Al Falah, Abu Dhabi.' },
 ];
-const training: [string, string, string][] = [
-  ['2023', 'Foundations of Business Intelligence', 'Google'],
-  ['2022', 'Convolutional Neural Networks in TensorFlow', 'DeepLearning.AI'],
-  ['2022', 'Introduction to TensorFlow for Artificial Intelligence, Machine Learning, and Deep Learning', 'DeepLearning.AI'],
-  ['2021', 'Machine Learning Models in Science', 'Coursera'],
-  ['2021', 'Python for Data Science, AI and Development', 'Coursera'],
-  ['2020', 'Data Science and Analytics Introduction', 'IBM'],
-  ['2020', 'Identify Potential Repeat Customers for Your Business', 'IBM'],
-  ['2020', 'Predict Employee Turnover using IBM Watson Studio', 'IBM'],
-  ['2014', 'Basic firefighting and first aid', 'Gulf Technical and Safety Training Centre'],
-  ['2013', 'Developing Innovative Ideas for New Companies', 'University of Maryland'],
-  ['2013', 'Introduction to Finance', 'University of Michigan'],
-  ['2012', 'EcoConstruct Summit and Infrastructure Arabia Summit', 'Abu Dhabi'],
+type Cert = [year: string, title: string, by: string, url: string];
+const featured: Cert[] = [
+  ['2026', 'Google AI Professional Certificate', 'Coursera', 'https://www.credly.com/badges/294e06be-7c5c-45b8-ae3a-f8915ca2e436/linked_in_profile'],
+  ['2022', 'DeepLearning.AI TensorFlow Developer Specialization', 'DeepLearning.AI', 'https://www.coursera.org/account/accomplishments/specialization/certificate/AV4CYKYFGVMX'],
+  ['2021', 'IBM Applied AI Professional Certificate', 'Coursera', 'https://www.credly.com/badges/88c6665d-4da9-43e7-bdf0-82da04c63be2'],
+  ['2021', 'Artificial Intelligence Foundations Specialization', 'Coursera', 'https://www.credly.com/badges/de507c46-041c-4a29-ba20-9dfeaaa54eb0'],
+];
+const training: { topic: string; items: Cert[] }[] = [
+  { topic: 'AI and machine learning', items: [
+    ['2026', 'AWS AI Practitioner Challenge', 'Udacity', 'https://www.udacity.com/certificate/e/9049329e-2b50-11f1-8bff-837f18f66a99'],
+    ['2026', 'AWS AI and ML Scholars: Challenge Completion', 'Udacity', ''],
+    ['2026', 'AWS Scholars Project: Analyze Data using AI with PartyRock', 'Udacity', ''],
+    ['2025', 'Coach Certificate', 'Artificial Intelligence Series', 'https://credsverse.com/credentials/25189e60-56b5-4206-8a23-1786284acb55'],
+    ['2024', 'Building Career Agility and Resilience in the Age of AI', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/5550e4e0fba1709ef2a42b98a391fa329fb703349c514542d15a6487d5c56a62'],
+    ['2024', 'Ethics in the Age of Generative AI', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/7cd5685506f3001398da261fcbc3c2d50622a58295170d5115b56450f33bd899'],
+    ['2024', 'Generative AI Imaging: What Creative Pros Need to Know', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/861015c6369cb4a5f24032c8d696f72479671b3f8c8fbd1fa04e7ed604c10245'],
+    ['2024', 'Generative AI for Digital Marketers', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/8798d92183c8a217923d2041db44bef280d9f64eb41f9a5dec33b3715d5eb191'],
+    ['2024', 'Understanding AI for Creative Professionals', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/ef8b4e656dbc1bce6dcb63c46354f426dfb56d78fcfe871cae39b07ce39f6b46'],
+    ['2024', 'Introduction to Artificial Intelligence', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/b049d8f426c799ecea54046010d027b75203aa80d078ed7bb38fd49735091ccd'],
+    ['2024', 'What Is Generative AI?', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/a31f21cfd29c57f00cfe22d0dd4648cb1519a18b0c5c38edf9c48bc273fd59ff'],
+    ['2024', 'Discovering Artificial Intelligence and Machine Learning', 'Udacity', 'https://confirm.udacity.com/e/3daddbfe-1ccd-11ef-b28d-2b46d0ee2132'],
+    ['2022', 'Sequences, Time Series and Prediction', 'DeepLearning.AI', 'https://www.coursera.org/account/accomplishments/certificate/F3QBEH3EG5PF'],
+    ['2022', 'Natural Language Processing in TensorFlow', 'DeepLearning.AI', 'https://www.coursera.org/account/accomplishments/certificate/YEX6V9PC8KF2'],
+    ['2022', 'Convolutional Neural Networks in TensorFlow', 'DeepLearning.AI', 'https://www.coursera.org/account/accomplishments/certificate/R5LJD9ZCLGXH'],
+    ['2022', 'Introduction to TensorFlow for Artificial Intelligence, Machine Learning, and Deep Learning', 'DeepLearning.AI', 'https://www.coursera.org/account/accomplishments/certificate/48FDXQLW6F8A'],
+    ['2021', 'Machine Learning Models in Science', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/9PGNX5BJYVUW'],
+    ['2021', 'Introduction to Artificial Intelligence (AI)', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/8SDE36P77YMU'],
+    ['2021', 'Getting Started with AI using IBM Watson', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/PZZ37WG7UQFP'],
+    ['2021', 'Building AI Powered Chatbots Without Programming', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/AUY9YR3SWZ9J'],
+    ['2021', 'Building AI Applications with Watson APIs', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/NHG5Q86XGP6H'],
+    ['2021', 'Chatbot Building Essentials', 'Coursera', 'https://www.credly.com/badges/7469de16-7e32-48c8-a07a-21f710960e6e'],
+  ] },
+  { topic: 'Data and programming', items: [
+    ['2023', 'Foundations of Business Intelligence', 'Google', 'https://www.coursera.org/account/accomplishments/certificate/Y3BZW7JPRH9F'],
+    ['2023', 'Data Analysis Fundamentals', 'Udacity', 'https://confirm.udacity.com/Z3YZRENY'],
+    ['2022', 'What is Data Science?', 'IBM', 'https://www.coursera.org/account/accomplishments/certificate/WQYXPJ8Z8JJD'],
+    ['2021', 'Python for Data Science, AI and Development', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/6AME8WVFJBW6'],
+    ['2021', 'Python Project for AI and Application Development', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/Q2B8YUQK58XP'],
+    ['2021', 'Introduction to Data Science and scikit-learn in Python', 'LearnQuest', 'https://www.coursera.org/account/accomplishments/certificate/5JRYM7PYA8UZ'],
+    ['2020', 'Data Science and Analytics Introduction', 'IBM', 'https://www.youracclaim.com/badges/8451a249-45a2-4aee-8d06-2c90dfc59823/linked_in_profile'],
+    ['2020', 'Identify Potential Repeat Customers for Your Business', 'IBM', 'https://www.youracclaim.com/badges/b3bb5047-266a-4390-83f3-d781e18360bc/linked_in_profile'],
+    ['2020', 'Predict Employee Turnover using IBM Watson Studio', 'IBM', 'https://www.youracclaim.com/badges/c1d1f242-d734-41a4-a0bf-e4cd3d587d77/linked_in_profile'],
+  ] },
+  { topic: 'Blockchain and digital transformation', items: [
+    ['2022', 'Blockchain: Beyond the Basics', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/b84e5194e2984abc0a2f891bbf720c4d56c9136675f7fb3133fc1ac6404a71c0'],
+    ['2022', 'Building an Ethereum Blockchain App 1: Introduction to Blockchain', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/356de8b609d2626491f424269096cceb5fe67a3e4b7f1cfa40870db32d9cb24a'],
+    ['2022', 'Building an Ethereum Blockchain App 2: Introduction to Ethereum', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/1f345bafe762d22abe1e2d35a0c05f6f926dfedb3c7d6f52f9187ba96f461c44'],
+    ['2022', 'Building an Ethereum Blockchain App 3: Ethereum Development', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/f8de9020ae84b250e3a26a7b8eb3e7c6c1c73893ea5b5a0874ea5abb3a0ca5ab'],
+    ['2022', 'Foundations of the Fourth Industrial Revolution (Industry 4.0)', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/88f6c45d32fd65c835f88839974bcb38239cb4014113b738401053b63d88fd80'],
+    ['2022', 'RPA, AI, and Cognitive Tech for Leaders', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/a21a431b89fdd16f453aea3dcdea55f502943a1451b77f1dbc3c21e8df901bdb'],
+    ['2022', 'Digital Transformation', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/ae190fc3812fa9e06bbf99d14696273ff3c4a33bd7f25cacf386306c3e5285a5'],
+  ] },
+  { topic: 'Business and finance', items: [
+    ['2023', 'Starting Your Career as a Financial Analyst', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/ef900ad532631215f241174966d876e040415cbfe56060d73ada7e6ac6fd7fb3'],
+    ['2021', 'Finance for Non-Finance Professionals', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/9C7JL4T3SYUC'],
+    ['2013', 'Developing Innovative Ideas for New Companies', 'University of Maryland', ''],
+    ['2013', 'Introduction to Finance', 'University of Michigan', ''],
+  ] },
+  { topic: 'Other skills', items: [
+    ['2023', 'Climate Change for All: A Climate Literacy Course', 'Climate 101', 'https://ayccc.arabyouthcenter.org/certificates/aca379da3b22436db35311d0d1001ceb'],
+    ['2021', 'COVID-19 Contact Tracing', 'Coursera', 'https://www.coursera.org/account/accomplishments/certificate/L8PH9CH8QFB2'],
+    ['2020', 'Producing Podcasts', 'LinkedIn', 'https://www.linkedin.com/learning/certificates/335adac6f51f918355afe6ddb0c38841c344cedc46e7f53a50dab51b9db59eed'],
+    ['2020', 'Grammar and Punctuation', 'University of California, Irvine, on Coursera', 'https://coursera.org/verify/654DAJRSCUH3'],
+    ['2019', 'Verified International Academic Qualifications', 'World Education Services', 'https://wes.credly.com/member-badges/16565503'],
+    ['2014', 'Basic firefighting and first aid', 'Gulf Technical and Safety Training Centre', ''],
+    ['2012', 'EcoConstruct Summit and Infrastructure Arabia Summit', 'Abu Dhabi', ''],
+  ] },
 ];
 ---
 <Base title="Selected Achievements and Professional Development" description="Achievements, courses and training of Abdullah M. Sagheer in structural engineering, teaching and data analysis.">
@@ -46,15 +100,30 @@ const training: [string, string, string][] = [
 
   <section class="section soft" id="development"><div class="wrap">
     <div class="title"><h2>Professional Development</h2></div>
-    <ul class="courses">
-      {training.map(([year, title, by]) => (
-        <li><Icon name="circle-check" /><div><h3>{title}</h3><p class="quiet">{by}, {year}</p></div></li>
+    <ul class="cards featured">
+      {featured.map(([year, title, by, url]) => (
+        <li class="card"><Icon name="certificate" size={36} /><h3>{title}</h3><p class="quiet">{by}, {year}</p><a class="go" href={url}>View certificate<span class="sr">: {title}</span></a></li>
       ))}
     </ul>
+    {training.map(({ topic, items }) => (
+      <div>
+        <h3 class="topic">{topic}</h3>
+        <ul class="courses">
+          {items.map(([year, title, by, url]) => (
+            <li><Icon name="circle-check" /><div><h4>{url ? <a href={url}>{title}</a> : title}</h4><p class="quiet">{by}, {year}</p></div></li>
+          ))}
+        </ul>
+      </div>
+    ))}
     <p class="more"><a href={`${site.linkedin}/details/certifications/`}>See all certificates on LinkedIn</a></p>
   </div></section>
 </Base>
 <style>
+  .featured { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr)); }
+  .topic { font-size: 1.375rem; margin: 3rem 0 1.25rem; padding-bottom: .6rem; border-bottom: 1px solid var(--line); }
+  h4 { margin: 0; font-size: 1.0625rem; line-height: 1.4; color: var(--heading); }
+  .courses li { min-width: 0; overflow-wrap: anywhere; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .section:first-of-type { padding-top: 2rem; }
   .card .when { margin-top: .15rem; }
   .courses { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem 3rem; }
