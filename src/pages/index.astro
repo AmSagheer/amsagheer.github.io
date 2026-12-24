@@ -20,7 +20,7 @@ const jobs = [
 const posts = (await getPosts()).slice(0, 3);
 const person = {
   '@context': 'https://schema.org', '@type': 'Person', name: site.name, url: Astro.site?.href,
-  jobTitle: 'Creative Design and Innovation Instructor', alumniOf: 'American University of Sharjah',
+  jobTitle: 'Educator and Structural Engineering Researcher', alumniOf: 'American University of Sharjah',
   sameAs: [site.linkedin, site.scholar],
 };
 ---
@@ -29,7 +29,7 @@ const person = {
   <div class="head">
     <div class="wrap">
       <h1>Abdullah M. Sagheer</h1>
-      <p>I am a structural engineer and instructor in Abu Dhabi. I study steel braces that absorb earthquake energy, and I train neural networks to predict how they behave.</p>
+      <p>I am an educator and structural engineering researcher. I study steel braces that absorb earthquake energy, and I train neural networks to predict how they behave.</p>
       <div class="actions"><a class="button" href="/cv/">Read my CV</a><a class="button plain" href="/research/">See my publications</a></div>
     </div>
   </div>

@@ -1,7 +1,7 @@
 export const site = {
   name: 'Abdullah M. Sagheer',
   description:
-    'Structural engineer and instructor in Abu Dhabi, working on energy-dissipating steel braces, recycled aggregate concrete and machine learning for structures.',
+    'Educator and Structural Engineering Researcher, working on energy-dissipating steel braces, recycled aggregate concrete and machine learning for structures.',
   email: 'eng.abd.sagheer@gmail.com',
   linkedin: 'https://www.linkedin.com/in/abdullah-sagheer',
   scholar: 'https://scholar.google.com/citations?user=6Sf0SO0AAAAJ&hl=en',
