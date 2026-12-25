@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+---
+<section class="section film">
+  <div class="wrap">
+    <div class="title">
+      <h2>My work in a short film</h2>
+      <p>From a student project about earthquakes to machines that learn how steel behaves.</p>
+    </div>
+    <div class="screen">
+      <!-- The film is only downloaded once someone presses play. -->
+      <video controls playsinline preload="none" poster="/film/poster.webp" width="1920" height="1080" aria-label="Documentary about the work of Abdullah M. Sagheer, with captions">
+        <source src="/film/abdullah-sagheer-documentary.mp4" type="video/mp4" />
+        <a href="/film/abdullah-sagheer-documentary.mp4">Watch the film</a>
+      </video>
+      <button type="button" class="play" hidden><Icon name="player-play" size={26} />Play the film</button>
+    </div>
+    <p class="note">1 minute 48 seconds, with sound and captions. The 3D scenes are illustrations, and the narration is a synthetic voice.</p>
+  </div>
+</section>
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.film video')!;
+  const button = document.querySelector<HTMLButtonElement>('.film .play')!;
+  // One clear button over the picture; the browser's own controls take over from there.
+  video.controls = false;
+  button.hidden = false;
+  button.addEventListener('click', () => { video.controls = true; video.focus(); video.play().catch(() => {}); button.hidden = true; });
+</script>
+<style>
+  .film { background: #050b18; color: #c9d4e6; }
+  .film h2 { color: #fff; }
+  .film .title p, .note { color: #aebbd0; }
+  .screen { position: relative; max-width: 60rem; margin-inline: auto; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; border-radius: .75rem; }
+  .play { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; display: inline-flex; align-items: center; gap: .6rem; }
+  .play[hidden] { display: none; }
+  .play:focus-visible, video:focus-visible { outline: 3px solid #8dbdff; outline-offset: 3px; }
+  .note { text-align: center; font-size: .9375rem; max-width: 60ch; margin: 1.25rem auto 0; text-wrap: balance; }
+  @media print { .film { display: none; } }
+</style>

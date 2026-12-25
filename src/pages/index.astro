@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import BraceTest from '../components/BraceTest.astro';
+import Film from '../components/Film.astro';
 import Icon from '../components/Icon.astro';
 import { paperLink, publications } from '../data/publications';
 import { getPosts, formatDate } from '../lib/posts';
@@ -55,6 +56,8 @@ const person = {
       </ul>
     </div>
   </section>
+
+  <Film />
 
   <section class="section soft">
     <div class="wrap">

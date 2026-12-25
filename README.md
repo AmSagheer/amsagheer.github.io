@@ -27,6 +27,7 @@ A post with `draft: true` stays off the site, but its file is still readable in 
 | Email and profile links | `src/site.ts` |
 | Publications | `src/data/publications.ts` |
 | CV | `src/pages/cv.astro` |
+| Film on the home page | `src/components/Film.astro`, files in `public/film/` |
 | Achievements and training | `src/pages/achievements.astro` |
 
 After changing the CV, remake the PDF: `npm run build`, `npm run preview`, then `npm run cv-pdf` in a second terminal (needs Playwright). Or print the CV page to PDF and save it as `public/Abdullah-Sagheer-CV.pdf`.
